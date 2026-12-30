@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sillage — The Perfume Krillion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e1c;color:#fff3d7;--gold:#ffd08a;--mint:#85e1cc;--mist:#173940;--accent:#ff9876;font:16px/1.5 "Segoe UI",Arial,sans-serif}body[data-phase=Heart]{--mist:#492239;--mint:#ffa3bd;--accent:#ffa087}body[data-phase=Base]{--mist:#422b28;--mint:#ffc575;--accent:#ff9b62}
+#ambient{position:fixed;inset:0;background:radial-gradient(ellipse at 27% 46%,var(--mist),transparent 65%),linear-gradient(145deg,#091929,transparent 60%);z-index:-1}
+button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:none;background:none;padding:10px 14px;border-radius:30px}button:hover{color:white;background:#ffffff10}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+header,footer,.line,nav,.actions,.rows>div,.tag{display:flex;align-items:center;justify-content:space-between;gap:14px}header,footer,section{width:min(1220px,92%);margin:auto}
+header{height:85px;border-bottom:1px solid #fcd59730}header b{font:italic bold 31px Georgia;letter-spacing:-1.5px}header b:before{content:'✧';color:var(--gold);margin-right:10px;font-style:normal}
+nav{gap:18px}nav button{border:1px solid #ffe3b750;color:#ffdeb1;font-size:14px}#score{font:26px Georgia;color:var(--gold)}#score:after{content:' pts';font:14px Arial}
+#dots{display:flex;align-items:center;gap:15px}#dots i{width:13px;height:13px;border:1px solid #8698a5;transform:rotate(45deg);position:relative}#dots i.now{border-color:var(--gold);box-shadow:0 0 13px #ffb45370}#dots i.now:after{content:'';position:absolute;inset:2px;background:var(--gold)}#dots i.ok{background:var(--mint);border-color:var(--mint)}#dots i.miss{background:linear-gradient(45deg,transparent 43%,#ff9876 44% 56%,transparent 57%);border-color:#ff9876}
+section{display:grid;grid-template-columns:50% 46%;gap:4%;align-items:center;min-height:calc(100svh - 184px);padding:24px 0}
+aside{position:relative;align-self:center}canvas{width:100%;display:block;aspect-ratio:1}#scene{position:absolute;bottom:1%;width:100%;text-align:center;font:italic 19px Georgia;color:var(--mint);text-shadow:0 2px 6px #000}
+main{width:100%;max-width:506px;min-width:0;overflow-wrap:anywhere}small,.eyebrow{color:var(--mint);font:bold 12px/1.5 Arial;letter-spacing:2.4px;text-transform:uppercase}
+h1{font:normal clamp(34px,3.75vw,55px)/1.09 Georgia;letter-spacing:-.03em;margin:22px 0;text-wrap:balance}
+#title{font:italic 116px/.98 Georgia;letter-spacing:-.075em;margin:16px 0 10px;color:#ffebc7;text-shadow:0 0 42px #fbac4430}
+p{color:#c9d3dc;max-width:44ch;margin:12px 0 22px}em,strong,b{color:var(--gold)}strong{font:36px Georgia}#title+div{font:italic 24px Georgia;color:var(--gold);margin:0 0 26px}
+.primary{background:linear-gradient(110deg,#ffd694,#ffb777);color:#271922;border-radius:7px;box-shadow:0 4px #99603b,0 10px 32px #f9ad4820;font-weight:bold;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;gap:25px;min-width:190px}
+.primary:hover{background:#ffe1ad;color:#1b1120;transform:translateY(-1px)}.primary:active{transform:translateY(2px);box-shadow:none}.primary:after{content:'→';font:22px Arial}.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:22px}.skip{color:#c9d3dc;font-size:14px}
+.tag{justify-content:flex-start;color:#eed6b3;font-size:14px;margin:24px 0}.tag span+span:before{content:'✦';font-size:9px;margin-right:12px;color:var(--mint)}
+#time{font:30px Georgia;color:var(--gold);font-variant-numeric:tabular-nums}.track{height:4px;background:#ffffff1a;border-radius:8px;margin-top:8px}#bar{height:100%;background:var(--gold);border-radius:8px;box-shadow:0 0 10px #f7bb6a55}
+form input{scroll-margin-top:110px;background:#060e1cb8;border:1px solid #b1cbc996;border-radius:8px;width:100%;padding:16px;font-size:19px}form input::placeholder{color:#a5b1bd}form input:focus{outline:2px solid var(--mint);outline-offset:1px}
+#notice:not(:empty){margin-top:17px;color:#ffcfad;border-left:2px solid var(--accent);padding-left:13px}#notice:has(button)+.actions{display:none}#notice button{display:inline-block;margin:12px 8px 4px 0}#notice b{display:block;font:24px Georgia;margin-top:6px}
+.rows{margin:14px 0}.rows>div{border-bottom:1px solid #fff2;padding:9px 0;line-height:1.3}.rows span{flex:1}.rows b{font-weight:500;white-space:nowrap}.rows i{color:#96a7be;font:12px Arial}.rows em{font:13px Arial;color:var(--mint)}
+.sub,#adjust{font-size:14px;color:#b2c3d3;margin:7px 0}#adjust:empty{display:none}
+footer{border-top:1px solid #fcd59730;padding:19px 0;flex-wrap:wrap;color:#bfced9;font-size:14px}footer b{margin-left:6px}footer span:before{content:'◆';color:var(--c);margin-right:8px;font-size:12px}footer .sub{margin:0}
+dialog{width:min(520px,94%);border:1px solid #ffd08a65;background:#101b2b;color:#fff1d6;border-radius:14px;padding:26px;max-height:85svh}dialog::backdrop{background:#040914ce}dialog h2{font:30px Georgia;margin:0}dialog a{display:inline-block;color:var(--mint);margin-right:8px}dialog label,details{display:block;margin:18px 0}dialog input{accent-color:#ffcf8a}summary{color:var(--gold)}
+svg{display:block;max-width:100%;max-height:152px;margin:auto}body[data-view=results] h1{margin:8px 0;font-size:42px}body[data-view=results] .rows>div{padding:6px 0;font-size:15px}
+@media(max-width:900px){#title{font-size:86px}nav{gap:6px}#dots{gap:10px}section{grid-template-columns:44% 53%;gap:3%}.primary{min-width:0}.tag{gap:8px}}
+@media(max-width:700px){
+header{height:64px;gap:8px}header b{font-size:23px}header b:before{display:none}nav button{font-size:12px;padding:7px 10px}#score{font-size:19px}#score:after{font-size:11px}#dots{position:absolute;top:76px;left:50%;transform:translateX(-50%);gap:14px}#dots i{width:9px;height:9px}
+section{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px 0;min-height:0}aside{width:min(61vw,27svh);min-width:165px}body[data-view=home] aside{width:min(88vw,42svh)}#scene{font-size:14px;bottom:-1%}
+#title{font-size:76px;margin:4px 0}#title+div{font-size:20px;margin-bottom:12px}body[data-view=home] main{text-align:center}body[data-view=home] p{margin:10px auto}.tag,body[data-view=home] .actions{justify-content:center;margin:16px 0}
+h1{font-size:clamp(28px,7.6vw,36px);margin:14px 0}footer{justify-content:center;font-size:12px;gap:9px 15px}footer .sub{font-size:12px}.primary{padding:13px 17px;gap:14px}.actions{gap:6px;margin-top:15px}.rows em{display:none}
+body[data-view=results] aside{width:150px}body[data-view=play] main:focus-within{scroll-margin-top:10px}small{font-size:11px}#time{font-size:23px}
+}
+@media(max-height:530px) and (max-width:700px){body[data-view=play] aside{display:none}}
+@media(prefers-reduced-motion:no-preference){main>*{animation:arrive .3s ease-out}@keyframes arrive{from{opacity:.3;transform:translateY(5px)}}}
+@media(max-width:360px){header b{font-size:20px}nav button{padding:6px}#title{font-size:66px}.tag{font-size:13px}.primary{padding:12px;gap:10px}.skip{padding:10px}}
+@media(min-width:701px) and (max-height:800px){body[data-view=results] section{padding:12px 0}body[data-view=results] svg{max-height:122px}body[data-view=results] .rows>div{padding:5px 0}body[data-view=results] .actions{margin-top:14px}}
+#notice button.primary{min-width:0}#notice button.primary:after{margin-left:12px}#notice button.skip{padding-inline:6px}
+@media(max-width:700px) and (max-height:700px){body[data-view=play] aside{width:140px;min-width:0}body[data-view=play] #scene{bottom:-5%}body[data-view=play] h1{font-size:26px}}
+#delivery:before{display:none}#delivery{color:#c9d3dc}</style>
+<style>
+#ambient{overflow:hidden;pointer-events:none;color:var(--mint);background:radial-gradient(ellipse 55% 65% at 24% 44%,var(--mist),transparent),linear-gradient(125deg,#0a1a29,#0b1020 64%,#111627);transition:color 1.6s}
+#ambient:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 29% 56% at 102% 46%,currentColor,transparent),radial-gradient(ellipse 40% 38% at -4% 100%,currentColor,transparent);opacity:.125}
+#ambient svg{display:block;max-height:none;max-width:none;margin:0;position:absolute;overflow:visible}
+#ambient .neroli{width:clamp(285px,30vw,580px);height:auto;opacity:.255;right:-5%;top:78px;mask-image:linear-gradient(90deg,transparent 7%,#000 78%)}
+#ambient .leaves{width:clamp(320px,35vw,675px);height:auto;opacity:.23;bottom:-2%;left:-11%;transform:scale(-1,1);mask-image:linear-gradient(90deg,transparent 8%,#000 72%)}
+#ambient .veil{width:100%;height:57%;left:0;bottom:2%;opacity:.073;stroke:currentColor;stroke-width:.65;fill:none;mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 65%,#000)}
+#ambient i{position:absolute;width:3px;height:3px;background:#ffdf99;border-radius:50%;box-shadow:0 0 8px #ffc761;opacity:.38}
+@keyframes bloomDrift{0%,100%{transform:translate(0,8px);opacity:.13}50%{transform:translate(7px,-14px);opacity:.57}}
+@keyframes veilLift{to{transform:translateY(-18px);opacity:.045}}
+@media(prefers-reduced-motion:no-preference){#ambient i{animation:bloomDrift 9s ease-in-out infinite;animation-delay:var(--lag)}#ambient .veil{animation:veilLift 14s ease-in-out infinite alternate}}
+@media(max-width:700px){#ambient .neroli{width:240px;right:-20%;top:8%}#ambient .leaves{width:225px;left:-22%;bottom:44%}#ambient .veil{bottom:39%;height:35%}#ambient:before{opacity:.08}#ambient i{opacity:.25}#ambient{mask-image:linear-gradient(#000 0%,#000 35%,#0008 58%,#0005)}}
+@media(max-width:700px){#ambient .leaves{top:13%;bottom:auto;opacity:.17}#ambient .neroli{top:75px;opacity:.22}#ambient{mask-image:linear-gradient(#000 0%,#000 27%,#0006 45%,#0005)}}
+@media(max-height:580px){#ambient .leaves,#ambient .neroli{opacity:.1}}
+@media(prefers-reduced-motion:reduce){#ambient{transition:none}}
+</style><div id="ambient" aria-hidden="true"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg-wash" x2="1" y2="1"><stop stop-color="currentColor" stop-opacity=".09"/><stop offset=".7" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity=".1"/></linearGradient>
+<g id="mg-leaf" fill="none">
+<path d="M0 0 C-20 -22 -33 -62 11 -118 C4 -91 53 -42 0 0Z" fill="url(#mg-wash)"/><path d="M0 0Q-3 -58 11 -118 M-1 -17Q-8 -27 -16 -29 M1 -37Q9 -54 20 -61 M2 -55Q-5 -67 -13 -71 M6 -84L14 -94 M0 -24Q13 -36 19 -38 M1 -45L-16 -59"/>
+</g><g id="mg-petal" fill="none"><path d="M0 0C-14 -12 -32 -49 -11 -56 Q0 -65 7 -56 C28 -60 24 -22 0 0" fill="url(#mg-wash)"/>
+<path d="M0 -2Q-11 -30 -6 -44 M0 -2Q8 -32 4 -52 M3 -5Q13 -25 16 -39 M-3 -9Q-17 -35 -14 -43" opacity=".66"/></g>
+<g id="mg-flower" style="color:#ffcc8a" stroke="currentColor">
+<use href="#mg-petal" transform="rotate(0) scale(1)"/><use href="#mg-petal" transform="rotate(60) scale(0.86)"/><use href="#mg-petal" transform="rotate(120) scale(1)"/><use href="#mg-petal" transform="rotate(180) scale(0.86)"/><use href="#mg-petal" transform="rotate(240) scale(1)"/><use href="#mg-petal" transform="rotate(300) scale(0.86)"/>
+<g transform="rotate(0)"><path d="M0 0Q3 -6 0 -12"/><circle cy="-12" r="1" fill="currentColor"/></g><g transform="rotate(24)"><path d="M0 0Q3 -6 0 -13"/><circle cy="-13" r="1" fill="currentColor"/></g><g transform="rotate(48)"><path d="M0 0Q3 -6 0 -14"/><circle cy="-14" r="1" fill="currentColor"/></g><g transform="rotate(72)"><path d="M0 0Q3 -6 0 -15"/><circle cy="-15" r="1" fill="currentColor"/></g><g transform="rotate(96)"><path d="M0 0Q3 -6 0 -12"/><circle cy="-12" r="1" fill="currentColor"/></g><g transform="rotate(120)"><path d="M0 0Q3 -6 0 -13"/><circle cy="-13" r="1" fill="currentColor"/></g><g transform="rotate(144)"><path d="M0 0Q3 -6 0 -14"/><circle cy="-14" r="1" fill="currentColor"/></g><g transform="rotate(168)"><path d="M0 0Q3 -6 0 -15"/><circle cy="-15" r="1" fill="currentColor"/></g><g transform="rotate(192)"><path d="M0 0Q3 -6 0 -12"/><circle cy="-12" r="1" fill="currentColor"/></g><g transform="rotate(216)"><path d="M0 0Q3 -6 0 -13"/><circle cy="-13" r="1" fill="currentColor"/></g><g transform="rotate(240)"><path d="M0 0Q3 -6 0 -14"/><circle cy="-14" r="1" fill="currentColor"/></g><g transform="rotate(264)"><path d="M0 0Q3 -6 0 -15"/><circle cy="-15" r="1" fill="currentColor"/></g><g transform="rotate(288)"><path d="M0 0Q3 -6 0 -12"/><circle cy="-12" r="1" fill="currentColor"/></g><g transform="rotate(312)"><path d="M0 0Q3 -6 0 -13"/><circle cy="-13" r="1" fill="currentColor"/></g><g transform="rotate(336)"><path d="M0 0Q3 -6 0 -14"/><circle cy="-14" r="1" fill="currentColor"/></g>
+</g><g id="mg-sprig" stroke="currentColor" stroke-width=".85"><path d="M394 416Q287 299 301 189Q316 53 166 43M304 263Q268 165 163 146Q101 135 87 79M303 204Q338 116 426 102M351 352Q308 264 186 276" fill="none" stroke-width="1.6"/>
+<use href="#mg-leaf" transform="translate(293 175) rotate(-44) scale(0.91)"/><use href="#mg-leaf" transform="translate(300 214) rotate(21) scale(1.18)"/><use href="#mg-leaf" transform="translate(300 158) rotate(5) scale(0.98)"/><use href="#mg-leaf" transform="translate(223 165) rotate(-68) scale(1.24)"/><use href="#mg-leaf" transform="translate(181 150) rotate(-18) scale(0.82)"/><use href="#mg-leaf" transform="translate(310 280) rotate(-39) scale(0.94)"/><use href="#mg-leaf" transform="translate(265 92) rotate(-66) scale(0.71)"/><use href="#mg-leaf" transform="translate(175 45) rotate(-106) scale(0.82)"/><use href="#mg-leaf" transform="translate(251 66) rotate(-21) scale(0.77)"/><use href="#mg-leaf" transform="translate(161 147) rotate(-83) scale(0.69)"/><use href="#mg-leaf" transform="translate(339 145) rotate(16) scale(1.04)"/><use href="#mg-leaf" transform="translate(352 345) rotate(-17) scale(1.37)"/><use href="#mg-leaf" transform="translate(271 282) rotate(-84) scale(1.13)"/><use href="#mg-leaf" transform="translate(239 276) rotate(-48) scale(0.74)"/><use href="#mg-leaf" transform="translate(291 195) rotate(-95) scale(0.76)"/>
+<use href="#mg-flower" transform="translate(242 177) rotate(-18) scale(1.13)"/><use href="#mg-flower" transform="translate(134 127) rotate(16) scale(.66)"/><use href="#mg-flower" transform="translate(322 65) rotate(10) scale(.71)"/></g></defs></svg><svg viewBox="0 0 400 400" class="neroli"><use href="#mg-sprig"/></svg><svg viewBox="0 0 400 400" class="leaves"><use href="#mg-sprig"/></svg><svg class="veil" viewBox="0 0 1000 400" preserveAspectRatio="none"><path d="M-60 200 C180 380 373 155 535 262 S800 410 1070 130"/><path d="M-60 206 C180 375 373 168 535 266 S800 401 1070 142"/><path d="M-60 212 C180 370 373 181 535 270 S800 392 1070 154"/><path d="M-60 218 C180 365 373 194 535 274 S800 383 1070 166"/><path d="M-60 224 C180 360 373 207 535 278 S800 374 1070 178"/><path d="M-60 230 C180 355 373 220 535 282 S800 365 1070 190"/><path d="M-60 236 C180 350 373 233 535 286 S800 356 1070 202"/><path d="M-60 242 C180 345 373 246 535 290 S800 347 1070 214"/><path d="M-60 248 C180 340 373 259 535 294 S800 338 1070 226"/><path d="M-60 254 C180 335 373 272 535 298 S800 329 1070 238"/><path d="M-60 260 C180 330 373 285 535 302 S800 320 1070 250"/><path d="M-60 266 C180 325 373 298 535 306 S800 311 1070 262"/></svg><i style="left:0%;top:11%;--lag:-0s"></i><i style="left:99%;top:58%;--lag:-7s"></i><i style="left:4%;top:31%;--lag:-1s"></i><i style="left:97%;top:78%;--lag:-8s"></i><i style="left:8%;top:51%;--lag:-2s"></i><i style="left:95%;top:24%;--lag:-9s"></i><i style="left:1%;top:71%;--lag:-3s"></i><i style="left:93%;top:44%;--lag:-10s"></i><i style="left:5%;top:17%;--lag:-4s"></i><i style="left:99%;top:64%;--lag:-11s"></i><i style="left:9%;top:37%;--lag:-5s"></i><i style="left:97%;top:84%;--lag:-12s"></i><i style="left:2%;top:57%;--lag:-6s"></i><i style="left:95%;top:30%;--lag:-0s"></i><i style="left:6%;top:77%;--lag:-7s"></i><i style="left:93%;top:50%;--lag:-1s"></i><i style="left:10%;top:23%;--lag:-8s"></i><i style="left:99%;top:70%;--lag:-2s"></i><i style="left:3%;top:43%;--lag:-9s"></i><i style="left:97%;top:16%;--lag:-3s"></i><i style="left:7%;top:63%;--lag:-10s"></i><i style="left:95%;top:36%;--lag:-4s"></i></div>
+
+<header><b>Sillage</b><div id=dots aria-label="Round progress"></div><nav><span id=score></span><button onclick="$('guide').showModal()">How to play</button></nav></header>
+<section><aside><canvas aria-hidden=true></canvas><div id=scene></div></aside><main id=main></main></section>
+<footer></footer>
+<dialog id=guide aria-label="How to play"><div class=line><h2>How to play</h2><button onclick="$('guide').close()" aria-label="Close">✕</button></div><p>The same date gives the same seven questions in this edition. Replays are unlimited. Your device clock determines the Riyadh date. A run crossing midnight keeps its questions. The web game checks for a dated question file. If unavailable it uses saved or built-in questions. A fallback is a rotation of older content. The active round set never changes mid-game. Opening this HTML directly uses built-in questions.</p><p>Give one answer from memory in 20 seconds. The rarer the answer, the more perfume you collect. The trail descends every round, even on a miss.</p><p>Press Enter to submit. Review suggested spelling changes or edit your answer. The timer keeps running during corrections and while this guide is open.</p><label><input id=preview type=checkbox checked> Preview spelling corrections before scoring</label>
+<details><summary>Answer coverage &amp; sources</summary><p>Offline selection, including some past releases. Counts exclude aliases. We score names, not concentrations, sizes or formats. A recognized name does not verify a particular edition. Rose notes include published fragrance descriptions. Source links require internet access.</p><p>House · 37 names<br><a href="https://www.dior.com/en_sa/beauty/fragrance/mens-fragrance/la-collection-privee" target="_blank" rel="noopener">dior.com 1</a> <a href="https://www.dior.com/en_sa/beauty/fragrance/discover-the-collection.html" target="_blank" rel="noopener">dior.com 2</a> <a href="https://www.dior.com/en_sa/beauty/fragrance/womens-fragrance/dolce-vita" target="_blank" rel="noopener">dior.com 3</a> <a href="https://www.dior.com/en_int/beauty/tailored-made-gifts/la-collection-priv%C3%A9e-christian-dior/perfumes" target="_blank" rel="noopener">dior.com 4</a></p><p>Ingredients · 18 names<br><a href="https://buchartcolbert.com/blogs/journal/citrus-perfume-ingredients" target="_blank" rel="noopener">buchartcolbert.com 1</a> <a href="https://www.parfumo.com/Fragrance_Notes" target="_blank" rel="noopener">parfumo.com 2</a> <a href="https://www.hermes.com/sg/en/product/le-jardin-de-monsieur-li-eau-de-toilette-V32122/" target="_blank" rel="noopener">hermes.com 3</a> <a href="https://www.parfumo.com/Fragrance_Note/Calamondin" target="_blank" rel="noopener">parfumo.com 4</a> <a href="https://www.parfumo.com/Fragrance_Note/Clementine" target="_blank" rel="noopener">parfumo.com 5</a></p><p>Collection · 19 names<br><a href="https://www.chanel.com/sa-en/fragrance/women/c/7x1x1/" target="_blank" rel="noopener">chanel.com 1</a> <a href="https://www.chanel.com/sa-en/fragrance/chance/eau-splendide/" target="_blank" rel="noopener">chanel.com 2</a></p><p>Signature · 28 names<br><a href="https://www.franciskurkdjian.com/oud-collection/landing-CollectionOud.html" target="_blank" rel="noopener">franciskurkdjian.com 1</a> <a href="https://www.franciskurkdjian.com/int-en/collections/Collections.html" target="_blank" rel="noopener">franciskurkdjian.com 2</a> <a href="https://www.franciskurkdjian.com/us-en/aqua-collection/landing-CollectionAqua.html" target="_blank" rel="noopener">franciskurkdjian.com 3</a> <a href="https://www.franciskurkdjian.com/int-en/fragrances/aqua-media-cologne-forte/" target="_blank" rel="noopener">franciskurkdjian.com 4</a> <a href="https://www.franciskurkdjian.com/int-en/amyris-collection/landing-Amyris.html" target="_blank" rel="noopener">franciskurkdjian.com 5</a> <a href="https://www.franciskurkdjian.com/us-en/pluriel-collection/landing-Pluriel.html" target="_blank" rel="noopener">franciskurkdjian.com 6</a> <a href="https://www.parfumo.com/Perfumes/Maison_Francis_Kurkdjian/Aqua_Universalis_Forte" target="_blank" rel="noopener">parfumo.com 7</a> <a href="https://www.parfumo.com/Perfumes/Maison_Francis_Kurkdjian/Aqua_Celestia_Forte" target="_blank" rel="noopener">parfumo.com 8</a></p><p>Pairings · 26 names<br><a href="https://www.jomalone.com/colognes/view-all-colognes" target="_blank" rel="noopener">jomalone.com 1</a></p><p>Rose study · 7 names<br><a href="https://sa.diptyqueparis.com/en-sa/collections/eaux-de-parfum/products/eau-capitale-eau-de-parfum-capitap75cv1" target="_blank" rel="noopener">diptyqueparis.com 1</a> <a href="https://sa.diptyqueparis.com/en-sa/products/eau-de-parfum-eau-rose-75ml-rosep75c" target="_blank" rel="noopener">diptyqueparis.com 2</a> <a href="https://sa.diptyqueparis.com/en-sa/collections/eaux-de-toilette/products/lombre-dans-leau-eau-de-toilette-ombre100v3" target="_blank" rel="noopener">diptyqueparis.com 3</a> <a href="https://sa.diptyqueparis.com/en-sa/products/rose-roche-eau-de-parfum-roseroc100" target="_blank" rel="noopener">diptyqueparis.com 4</a> <a href="https://www.parfumo.com/Perfumes/Diptyque/Eau_Plurielle" target="_blank" rel="noopener">parfumo.com 5</a> <a href="https://www.parfumo.com/Perfumes/Diptyque/Opone_Eau_de_Parfum" target="_blank" rel="noopener">parfumo.com 6</a> <a href="https://www.parfumo.com/Perfumes/Diptyque/kyoto" target="_blank" rel="noopener">parfumo.com 7</a></p><p>Final blend · 27 names<br><a href="https://www.tomfordbeauty.com/collections/private-blend" target="_blank" rel="noopener">tomfordbeauty.com 1</a></p><div id=extraSources></div></details></dialog><script id="editions" type="application/json">[{"date":"2026-12-30","extras":[{"tag":"Scandinavian scents","prompt":"Name a Byredo perfume.","brands":["byredo"],"names":"Bal d’Afrique|bda;Mojave Ghost|mg;Blanche;Gypsy Water|g water;Rose of No Man’s Land|ronml;Bibliothèque;Black Saffron;Blanche Absolu de Parfum|blanche absolu","sources":["https://www.byredo.com/us_en/p/holiday-les-miniatures","https://www.byredo.com/us_en/c/icons-klevu"]},{"tag":"By the numbers","prompt":"Name a Le Labo Classic Collection fragrance, including its number.","brands":["lelabo"],"names":"Santal 33;Another 13;Thé Noir 29;Rose 31;Bergamote 22;Thé Matcha 26;Jasmin 17;Ambrette 9;Baie 19;Labdanum 18;Lys 41;Neroli 36;Patchouli 24;Tonka 25;Vetiver 46;Ylang 49;Fleur d’Oranger 27;Lavande 31;Eucalyptus 20","sources":["https://www.lelabofragrances.com/classic-collection.html"]},{"tag":"Heritage","prompt":"Name a Creed fragrance.","brands":["creed"],"names":"Aventus;Green Irish Tweed|git;Silver Mountain Water|smw;Aventus for Her;Aventus Cologne;Royal Oud;Viking;Millésime Impérial|mi;Virgin Island Water|viw;Love in White;Delphinus;Centaurus;Queen of Silk;Carmina;Himalaya;Original Vetiver;Original Santal;Royal Princess Oud;Wind Flowers;Absolu Aventus","sources":["https://creedboutique.com/pages/all-fragrances"]}]},{"date":"2026-12-31","extras":[{"tag":"Equestrian house","prompt":"Name a fragrance in the Parfums de Marly men’s collection.","brands":["parfumsdemarly","pdm"],"names":"Layton;Althaïr;Herod;Percival;Pegasus;Greenley;Haltane;Sedley;Oajan;Carlisle;Layton Exclusif|Layton Exclusive;Galloway;Kalan;Pegasus Exclusif|Pegasus Exclusive;Godolphin;Perseus;Darley;Habdan;Castley;Althaïr Exclusif|Althair Exclusive;Crécy;Valero;Eragon;Carios","sources":["https://ksa.parfums-de-marly.com/collections/men"]},{"tag":"Scent memories","prompt":"Name a Maison Margiela REPLICA eau de toilette.","brands":["maisonmargielareplica","maisonmargiela","replica","margielareplica","margiela"],"names":"By the Fireplace;Jazz Club;Lazy Sunday Morning;Beach Walk;Coffee Break;Bubble Bath;Sailing Day;Afternoon Delight;Never Ending Summer","sources":["https://www.maisonmargiela-fragrances.us/fragrances/replica-fragrance-sampler-set/3614274778137.html","https://www.maisonmargiela-fragrances.us/replica-memory-box/3614273668811.html"]},{"tag":"Omani perfumery","prompt":"Name an Amouage fragrance whose title ends in “Man”.","brands":["amouage","houseofamouage"],"names":"Reflection Man;Interlude Man;Jubilation XXV Man|Jubilation 25 Man;Interlude Black Iris Man;Epic Man;Honour Man|Honor Man;Lyric Man;Gold Man;Journey Man","sources":["https://amouage.com/en-ksa/collections/the-main-collection","https://amouage.com/en-ksa/products/honour-man"]}]}]</script><script>
+const core=[["House","Name a Dior fragrance.","Sauvage;Miss Dior;J’adore;Dior Homme|homme;Sauvage Elixir;Fahrenheit;Hypnotic Poison;Poison;Dior Homme Intense|homme intense|dhi;Dior Addict;Dune;Gris Dior;Oud Ispahan;Eau Sauvage;Diorissimo;Dolce Vita;Lucky;Eden-Roc;Rouge Trafalgar;Ambre Nuit;Bois d’Argent;Tobacolor;Vanilla Diorama;Jasmin des Anges;Holy Peony;New Look;Rose Kabuki;La Colle Noire;Dioriviera;Fève Délicieuse;Balade Sauvage;Spice Blend;Sakura;Dior Homme Sport;Dior Homme Cologne;Poison Girl;Pure Poison"],["Ingredients","Name a citrus fruit used in perfumery.","Lemon;Orange|sweet orange;Bergamot;Lime;Grapefruit;Mandarin|mandarin orange|mandarine;Yuzu;Tangerine;Blood Orange;Bitter Orange|bigarade;Citron;Pomelo|pummelo;Kumquat;Clementine;Calamansi|calamondin;Sudachi;Kabosu;Chinotto"],["Collection","Name a women’s Chanel fragrance, including any Chance scent.","Chance;Chance Eau Tendre|eau tendre;Coco Mademoiselle;N°5|number 5|no five|number five|no5|5;Coco;Chance Eau Fraîche|eau fraiche;Gabrielle Chanel|gabrielle;Allure;Chance Eau Vive|eau vive;Chance Eau Splendide|eau splendide;Coco Noir;N°19|no19|19;Cristalle;Allure Sensuelle;Gabrielle Chanel Essence|gabrielle essence;N°5 L’Eau|no5 leau;N°5 Eau Première|no5 eau premiere;Cristalle Eau Verte;N°19 Poudré|no19 poudre"],["Signature","Name a Maison Francis Kurkdjian fragrance.","Baccarat Rouge 540|br540|br 540 extrait|baccarat rouge 540 extrait|baccarat rouge|baccarat 540;Grand Soir;Aqua Universalis;724;OUD satin mood|oud satin;Gentle Fluidity Gold|gold gentle fluidity;Gentle Fluidity Silver|silver gentle fluidity;À la rose;Petit Matin;OUD silk mood|oud silk;Amyris femme;Amyris homme;Aqua Celestia;Aqua Vitae;Aqua Media Cologne forte|aqua media;Aqua Universalis forte;Aqua Universalis Cologne forte;Aqua Vitae Cologne forte;Aqua Celestia Cologne forte;Kurky;APOM;féminin Pluriel;masculin Pluriel;OUD;OUD velvet mood;L’Homme À la rose;Aqua Celestia forte;Aqua Vitae forte"],["Pairings","Name a Jo Malone cologne with “&” in its name.","English Pear & Freesia;Wood Sage & Sea Salt;Lime Basil & Mandarin;Peony & Blush Suede;Blackberry & Bay;Myrrh & Tonka;Velvet Rose & Oud;English Pear & Sweet Pea;Nectarine Blossom & Honey;Oud & Bergamot;Mimosa & Cardamom;Poppy & Barley;Silver Birch & Lavender;Jasmine Sambac & Marigold;Blue Agava & Cacao|blue agave cacao;Dark Amber & Ginger Lily;Vanilla & Anise;Tangerine & Honey;Cypress & Grapevine;English Oak & Hazelnut;Honeysuckle & Davana;Hinoki & Cedarwood;Nutmeg & Ginger;Basil & Neroli;Bronze Wood & Leather;Vetiver & Golden Vanilla"],["Rose study","Name a Diptyque fragrance with a rose note.","Eau Rose;Eau Capitale;L’Ombre dans l’Eau|ombre dans leau;Rose Roche;Eau Plurielle;Ôponé;Kyoto"],["Final blend","Name a Tom Ford Private Blend fragrance.","Oud Wood;Tobacco Vanille|tobacco vanilla;Lost Cherry;Soleil Blanc;Neroli Portofino;Bitter Peach;Fucking Fabulous|f fabulous|fabulous;Tuscan Leather;Rose Prick;White Suede;Cherry Smoke;Electric Cherry;Santal Blush;Vanilla Sex;Vanille Fatale;Ébène Fumé;Soleil de Feu;Noir de Noir;Black Lacquer;Myrrhe Mystère;Fougère d’Argent;Rose d’Amalfi;Tobacco Chocolat;Oud Voyager;Figue Érotique;Taormina Orange;Rose Exposed"]]
+const $=id=>document.getElementById(id),main=$('main'),tiers=['Eau Fraîche','Cologne','Eau de Toilette','Parfum','Extrait'],pts=[10,30,60,85,100]
+let log=[],score=0,i,pool,timer,end,active=false
+function clean(s){return s.toLowerCase().normalize('NFD').replace(/\band\b/g,'').replace(/[^a-z0-9]/g,'')}
+function dist(a,b){
+let d=Array.from({length:b.length+1},(_,i)=>i)
+for(let c of a){let n=[d[0]+1];for(let j=0;j<b.length;j++)n.push(Math.min(n[j]+1,d[j+1]+1,d[j]+(c!==b[j])));d=n}
+return d[b.length]}
+
+const brands=[['christiandior','dior'],[],['chanel'],['maisonfranciskurkdjianparis','maisonfranciskurkdjian','franciskurkdjian','mfk'],['jomalonelondon','jomalone','jm'],['diptyqueparis','diptyque','dyptique'],['tomfordprivateblend','tomford','tf']]
+const shorthand={"Dior Homme":"DH","Dior Homme Sport":"DHS","Dior Homme Cologne":"DHC","Sauvage Elixir":"DSE","Hypnotic Poison":"HP","Miss Dior":"MD","Coco Mademoiselle":"Coco Mad|Coco Mlle","Gentle Fluidity Gold":"GFG|Gentle Fluidity G","Gentle Fluidity Silver":"GFS|Gentle Fluidity S","Grand Soir":"GS","Baccarat Rouge 540":"BR|Baccarat|BR540X","Wood Sage & Sea Salt":"WSSS|Wood Sage Sea Salt","English Pear & Freesia":"EPF","Lime Basil & Mandarin":"LBM","Peony & Blush Suede":"PBS","Tobacco Vanille":"TV","Oud Wood":"OW","Fucking Fabulous":"FF|F fab","Lost Cherry":"LC","Neroli Portofino":"NP","Tuscan Leather":"TL","Noir de Noir":"NdN","Soleil Blanc":"SB","L’Ombre dans l’Eau":"LODL"}
+const buildCatalog=bank=>bank.map(([tag,q,list],r)=>{
+let names=list.split(';')
+return names.map((s,j)=>{
+let [name,...alt]=s.split('|'),keys=[name,...alt].map(clean)
+if(r===0&&keys[0].startsWith('diorhomme'))keys.push(keys[0].slice(4))
+return {name,keys,short:(shorthand[name]||'').split('|').filter(Boolean).map(clean),t:Math.round(j*4/(names.length-1))}
+})})
+function forms(s,r){
+let a=clean(s),arr=[a]
+for(let b of brands[r]){
+if(a.startsWith(b))arr.push(a.slice(b.length))
+if(a.endsWith(b))arr.push(a.slice(0,-b.length))}
+if(r!==1)for(let k of [...arr]){
+let bare=k.replace(r===4?/(cologneintense|cologne)$/:/(extraitdeparfum|eaudeparfum|eaudetoilette|edp|edt)$/,'')
+arr.push(bare)}
+return [...new Set(arr.filter(Boolean))]
+}
+function validate(s,r){
+let a=forms(s,r),items=catalog[r]
+let find=fn=>items.filter(x=>x.keys.some(k=>a.some(v=>fn(k,v))))
+let exact=items.filter(x=>[...x.keys,...x.short].some(k=>a.includes(k)))
+if(exact.length===1)return {kind:'accept',x:exact[0]}
+let related=find((k,v)=>v.length>=3&&k.startsWith(v))
+if(exact.length>1||related.length>1)return {kind:'ambiguous',items:exact.length>1?exact:related}
+let near=find((k,v)=>v.length>=4&&k.length>=4&&Math.abs(k.length-v.length)<=2&&dist(k,v)<=(v.length>=7?2:1))
+if(near.length>1)return {kind:'ambiguous',items:near}
+if(near.length===1&&!near[0].keys.some(k=>a.some(v=>k.startsWith(v)&&k.length>v.length+1)))return {kind:'correct',x:near[0]}
+return {kind:'unknown'}
+}
+function atmosphere(n){
+let phase=n<2?'Top':n<5?'Heart':'Base'
+document.body.dataset.phase=phase
+$('scene').textContent='✦　'+phase+' notes　✦'
+}
+function feedback(input){
+let v=input.value.trim(),a=validate(v,order[i]),box=$('notice')
+if(Date.now()>=end)return finish()
+if(a.kind==='accept'||a.kind==='correct'&&!$('preview').checked)return finish(a.x,v)
+box.replaceChildren()
+if(a.kind==='correct'){
+box.textContent='Did you mean this word?';let proposal=document.createElement('b');proposal.textContent=a.x.name;box.append(proposal)
+let yes=document.createElement('button'),no=document.createElement('button')
+yes.type=no.type='button';yes.textContent='Confirm';yes.className='primary';no.textContent='Edit answer';no.className='skip'
+yes.onclick=()=>finish(a.x,v);no.onclick=()=>{box.replaceChildren();input.focus();input.select()}
+box.append(yes,no);yes.focus()
+}else{
+box.textContent=a.kind==='ambiguous'?'Several names fit. Submit a more specific name.':'Unverified in this offline pool. It may be valid. Try again.'
+
+input.focus()
+}
+}
+
+function graph(){
+let example=[0,1,4,6,9,13,10,21,18,24,32,25,31,22,26,17,16,11,7,8,4,2,1,0,0,0,0,0,0]
+let sm=example.map((_,j)=>[1,2,3,2,1].reduce((sum,w,k)=>sum+w*(example[j+k-2]||0),0)/9)
+let y=j=>105-74*sm[j]/Math.max(...sm),d='M 15 '+y(0)
+for(let j=1;j<sm.length;j++){let x=15+j*12,dy=k=>(y(Math.min(sm.length-1,k+1))-y(Math.max(0,k-1)))/6;d+=' C '+(x-8)+' '+(y(j-1)+dy(j-1))+' '+(x-4)+' '+(y(j)-dy(j))+' '+x+' '+y(j)}
+let m=15+336*score/700
+return '<svg viewBox="0 0 366 132" role="img" aria-label="Illustrative score distribution. Your score '+score+' of 700."><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#dfb675" stop-opacity=".5"/><stop offset="1" stop-color="#dfb675" stop-opacity=".02"/></linearGradient></defs><path d="'+d+' V105 H15Z" fill="url(#gold)"/><path d="'+d+'" stroke="#e4bb83" stroke-width="2" fill="none"/><path d="M15 105H351" stroke="#ffffff40"/><path d="M'+m+' 21V105" stroke="#fff4df" stroke-dasharray="3 3"/><circle cx="'+m+'" cy="105" r="4" fill="#fff1d3"/><g fill="#f1dabb" font-size="12" text-anchor="middle"><text x="'+Math.max(32,Math.min(334,m))+'" y="14">You · '+score+'</text><text x="15" y="125">0</text><text x="183" y="125">350</text><text x="351" y="125">700</text></g></svg><p class="sub">Illustrative distribution · synthetic scores only</p>'
+}
+const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'})
+function today(now=new Date()){let f=Object.fromEntries(dayFormat.formatToParts(now).map(t=>[t.type,t.value]));return [f.year,f.month,f.day].join('-')}
+function pretty(d){return new Date(d+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',year:'numeric'})}
+function pick(d){
+let n=Math.floor(Date.parse(d+'T00:00Z')/86400000),a=[0,7,1,2,8,3,4,9,5,6]
+let list=Array.from({length:7},(_,j)=>a[(3*n+j)%10])
+let seed=(n+17)>>>0
+for(let j=6;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let m=seed%(j+1);[list[j],list[m]]=[list[m],list[j]]}
+return list
+}
+const editions=JSON.parse(document.getElementById('editions').textContent)
+let dailyDate='',order=[],rounds=[],catalog=[],bank=[],current
+// Shared by the static build and the game. No dependencies.
+function checkEdition(e,date,core){
+  function requireOK(ok,msg){if(!ok)throw Error(msg)}
+  function shape(obj,keys){requireOK(obj && Object.keys(obj).sort().join()===keys,'Unexpected fields')}
+  function list(arr,min,max){requireOK(Array.isArray(arr)&&arr.length>=min&&arr.length<=max,'Invalid list size')}
+  function plain(s,max){
+    requireOK(typeof s==='string' && s.trim()===s && s.length>0 && s.length<=max &&
+      !/[<>\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(s) && !/&(?:#|\w+;)/.test(s),'Invalid text')
+  }
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/\band\b/g,'').replace(/[^a-z0-9]/g,'')}
+  function register(set,key){requireOK(key&&!set.has(key),'Empty or duplicate normalized entry: '+key);set.add(key)}
+  shape(e,'date,extras')
+  requireOK(typeof date==='string' && /^\d{4}-\d\d-\d\d$/.test(date) && e.date===date &&
+    new Date(date+'T12:00Z').toISOString().slice(0,10)===date,'Invalid or mismatched date')
+  list(e.extras,3,3)
+  const prompts=new Set(core.map(x=>norm(x[1])))
+  const names=new Set(core.flatMap(x=>x[2].split(';').map(n=>norm(n.split('|')[0]))))
+  for(const row of e.extras){
+    shape(row,'brands,names,prompt,sources,tag')
+    plain(row.tag,36);plain(row.prompt,140);register(prompts,norm(row.prompt))
+    list(row.sources,1,12)
+    for(const src of row.sources){
+      plain(src,1024);const u=new URL(src)
+      requireOK(u.protocol==='https:'&&!u.username&&!u.password,'Invalid reference')
+    }
+    list(row.brands,0,12)
+    requireOK(row.brands.every(b=>typeof b==='string'&&/^[a-z0-9]{2,45}$/.test(b)),'Invalid brand prefix')
+    requireOK(typeof row.names==='string','Missing names')
+    const entries=row.names.split(';'),seen=new Set()
+    list(entries,8,150)
+    for(const item of entries){
+      const aliases=item.split('|');list(aliases,1,14)
+      for(const n of aliases){plain(n,75);register(seen,norm(n))}
+      register(names,norm(aliases[0]))
+    }
+  }
+  requireOK(new TextEncoder().encode(JSON.stringify(e)).length<=60000,'Edition too large')
+  return e
+}
+
+const networkGame=['https:','http:'].includes(location.protocol)
+const cacheKey='sillage:daily:1:'+location.pathname
+const remote=new Map()
+let busy=null,checkedDay='',retryAt=0,launching=false
+function remember(e){
+  remote.set(e.date,e)
+  try{localStorage.setItem(cacheKey,JSON.stringify(e))}catch{}
+}
+try{
+  const stored=JSON.parse(localStorage.getItem(cacheKey))
+  if(stored&&stored.date<=today())remote.set(stored.date,checkEdition(stored,stored.date,core))
+}catch{}
+function selectEdition(d){
+  let result=editions[0]
+  for(const item of [...editions,...remote.values()]){
+    if(item.date<=d&&item.date>=result.date)result=item
+  }
+  return result
+}
+function updateStatus(){
+  const el=$('delivery')
+  if(!el)return
+  const menu=['home','results'].includes(document.body.dataset.view)
+  const d=menu?today():dailyDate
+  const e=menu?selectEdition(d):current
+  const label=e.date!==d?'Fallback · '+pretty(e.date):remote.has(d)&&remote.get(d)===e?'Daily file · '+pretty(d):'Built-in · '+pretty(e.date)
+  el.textContent=menu&&busy?.day===d?'Checking daily blend…':label
+  if(menu&&document.body.dataset.view==='results'&&current!==e)$('replay').textContent='Play updated blend'
+}
+async function fetchDaily(d){
+  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),2800)
+  try{
+    const response=await fetch(new URL('./questions/'+d+'.json',location.href),{
+      credentials:'omit',mode:'same-origin',redirect:'error',cache:'no-store',signal:ctl.signal})
+    if(response.status!==200 || !/^application\/json\b/i.test(response.headers.get('Content-Type')||''))throw Error('No daily JSON')
+    const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true})
+    let text='',size=0
+    for(;;){
+      const {done,value}=await reader.read()
+      if(done)break
+      if((size+=value.byteLength)>65536){ctl.abort();throw Error('Oversize')}
+      text+=decoder.decode(value,{stream:true})
+    }
+    const item=checkEdition(JSON.parse(text+decoder.decode()),d,core)
+    if(d===today()){
+      if(JSON.stringify(remote.get(d))!==JSON.stringify(item))remember(item)
+      return true
+    }
+  }catch{}
+  finally{clearTimeout(timeout)}
+  return false
+}
+function refresh(){
+  const d=today()
+  if(!networkGame || document.hidden)return
+  if(busy?.day===d)return busy.job
+  if(checkedDay===d&&Date.now()<retryAt)return
+  const request={day:d}
+  busy=request;updateStatus()
+  request.job=fetchDaily(d).then(ok=>{
+    if(busy!==request)return
+    busy=null;checkedDay=d;retryAt=Date.now()+(ok?900000:60000)
+    if(today()===d&&document.body.dataset.view==='home')choose(d)
+    updateStatus()
+  })
+  return request.job
+}
+function tick(){
+  syncDay()
+  if(['home','results'].includes(document.body.dataset.view))refresh()
+  updateStatus()
+}
+async function start(){
+  if(launching||active)return
+  launching=true
+  const d=today()
+  try{
+    const pending=refresh()
+    if(pending)await pending
+    if(today()!==d)await refresh()
+    beginGame();updateStatus()
+  }finally{launching=false}
+}
+
+function choose(d){
+dailyDate=d;current=selectEdition(d)
+bank=core.concat(current.extras.map(x=>[x.tag,x.prompt,x.names]))
+brands.splice(7,3,...current.extras.map(x=>x.brands))
+catalog=buildCatalog(bank);order=pick(d);rounds=order.map(j=>bank[j])
+let area=$('extraSources');area.replaceChildren()
+for(let x of current.extras){
+let p=document.createElement('p');p.textContent=x.tag+' · '+x.names.split(';').length+' names '
+for(let url of x.sources){let a=document.createElement('a');a.href=url;a.textContent=new URL(url).hostname;a.target='_blank';a.rel='noopener';p.append(a)}area.append(p)}
+}
+function syncDay(){
+let d=today(),view=document.body.dataset.view
+if(view==='home'&&d!==dailyDate){choose(d);$('dateLabel').textContent='Daily blend · '+pretty(d)}
+if(view==='results')$('replay').textContent=d===dailyDate?'Replay today':'Play today’s blend'
+}
+function draw(){atmosphere(log.length);descend(log.length);
+$('score').textContent=score
+$('dots').setAttribute('aria-label',log.length+' of 7 rounds complete');if(reduce.matches)paint(performance.now())
+$('dots').innerHTML=rounds.map((_,j)=>'<i class="'+(log[j]?log[j].p?'ok':'miss':active&&j===i?'now':'')+'"></i>').join('')
+}
+function beginGame(){clearInterval(timer);choose(today());log=[];score=0;level=0;play()}
+function play(){
+i=log.length
+if(i===7)return results()
+active=true;document.body.dataset.view='play'
+let [tag,q,list]=rounds[i],names=list.split(';')
+pool=catalog[order[i]];
+draw()
+main.innerHTML='<div class="line"><small>0'+(i+1)+' / 07 · '+tag+'</small><b id="time" role="timer" aria-live="off">20s</b></div><div class="track"><div id="bar"></div></div><h1 id=question>'+q+'</h1><form><input aria-describedby="question" maxlength="75" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type your answer…"><div id="notice" role="status"></div><div class=actions><button class=primary>Lock answer</button><button type=button class="skip" onclick="finish()">Skip round</button></div></form>'
+let input=main.querySelector('input')
+input.setAttribute('aria-label','Your answer');input.oninput=()=>$('notice').replaceChildren()
+main.querySelector('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())feedback(input);else $("notice").textContent="Enter a name or skip this round."}
+window.scrollTo(0,0);input.focus({preventScroll:true});end=Date.now()+20000
+timer=setInterval(()=>{if(!active)return;let left=end-Date.now();if(left<=0)return finish();$('time').textContent=Math.ceil(left/1000)+'s';$('bar').style.width=left/200+'%';if(left<5000)$('time').style.color='#ffae91'},50)
+}
+function finish(item=null,typed=''){
+if(!active)return
+active=false;clearInterval(timer);document.body.dataset.view="reveal"
+let late=Date.now()>=end,x=!late&&item,p=x?pts[x.t]:0,title=x?x.name:late?'Time’s up':'Skipped'
+score+=p;log.push({title,p,t:x?tiers[x.t]:''});draw()
+main.innerHTML='<small>Round 0'+(i+1)+' · '+(x?tiers[x.t]:'No points')+'</small><h1 aria-live=polite>'+title+'</h1><strong>+'+p+' pts</strong><p id=adjust></p><p>'+rounds[i][1]+'</p><small>Other possible answers</small><div class="rows">'+pool.filter(a=>a!==x).reverse().slice(0,3).map(a=>'<div>'+a.name+'<b>'+pts[a.t]+'</b></div>').join('')+'</div><button class=primary onclick="play()">'+(i===6?'See results':'Next round')+'</button>'
+if(x&&typed&&validate(typed,order[i]).kind==='correct')$('adjust').textContent='Corrected “'+typed+'” to “'+x.name+'”.'
+focusNext()
+}
+function focusNext(){let b=main.querySelector('button');if(!$('guide').open)b.focus({preventScroll:true});window.scrollTo(0,0)}
+function results(){
+document.body.dataset.view='results'
+main.innerHTML='<small>'+pretty(dailyDate)+' · '+log.filter(x=>x.p).length+' of 7 correct</small><h1>'+score+' <em>/ 700 pts</em></h1>'+graph()+'<div class="rows">'+log.map((x,j)=>'<div><i>0'+(j+1)+'</i><span>'+x.title+'</span><em>'+x.t+'</em><b>+'+x.p+'</b></div>').join('')+'</div><div class=actions><button id=replay class=primary onclick="start()">Replay today</button><button class="skip" onclick="home()">Main menu</button></div>'
+syncDay();focusNext()
+}
+function home(){clearInterval(timer);choose(today());let returning=document.body.dataset.view==='results';document.body.dataset.view='home';log=[];active=false;score=0;level=0;draw()
+main.innerHTML='<small id=dateLabel>Daily blend · '+pretty(dailyDate)+'</small><h1 id=title aria-label="Sillage — The Perfume Krillion">Sillage</h1><div>The Perfume Krillion</div><p>Seven of ten questions, drawn daily at midnight in Riyadh. Find the rarest answers to fill your bottle.</p><div class=tag><span>7 rounds</span><span>20s each</span><span>700 points</span></div><div class=actions><button class=primary onclick="start()">Play today’s blend</button></div>';if(returning)focusNext()
+}
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),bg=document.createElement('canvas'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+cv.width=cv.height=bg.width=bg.height=1200
+let g,phase=-1,depth=0,from=0,target=0,stamp=0,level=0
+function path(d,c,l,w=1){let p=new Path2D(d);if(c){g.fillStyle=c;g.fill(p)}if(l){g.strokeStyle=l;g.lineWidth=w;g.stroke(p)}}
+function circle(x,y,r,c,l){g.beginPath();g.arc(x,y,r,0,7);if(c){g.fillStyle=c;g.fill()}if(l){g.strokeStyle=l;g.lineWidth=1;g.stroke()}}
+function grad(x,y,X,Y,...cols){let a=g.createLinearGradient(x,y,X,Y);cols.forEach((c,i)=>a.addColorStop(i/(cols.length-1),c));return a}
+function glow(x,y,r,c){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(1,c.slice(0,7)+'00');circle(x,y,r,a)}
+function star(x,y,r,c){g.save();g.translate(x,y);g.scale(r,r);path('M0 -1Q.06 -.08 .65 0Q.06 .08 0 1Q-.06 .08 -.65 0Q-.06 -.08 0 -1',c);g.restore()}
+function flower(x,y,r,angle,cream){
+g.save();g.translate(x,y);g.rotate(angle);g.scale(r,r*.88)
+for(let i=0;i<7;i++){g.rotate(.91);let c=cream?['#ffedb7','#f7b66a','#9a4a36']:phase===0?['#ffaf74','#f26048','#782437']:phase===1?['#ffbea3','#df4672','#621c48']:['#ffda83','#d16e32','#721f28']
+path('M0 0 C-.25 -.19 -.66 -.81 -.33 -.99 Q-.12 -1.14 .03 -1.01 Q.48 -1.15 .44 -.73 Q.4 -.32 0 0',grad(0,-1,0,0,...c),'#ffd08050',.012)
+for(let j=-2;j<=2;j++)path('M0 -.1 Q'+j*.08+' -.49 '+j*.14+' -.91',null,'#ffe6b437',.012)}
+circle(0,0,.26,'#301428');for(let i=0;i<16;i++){g.rotate(.393);circle(.18+i%3*.045,0,.026,'#ffd279')}g.restore()
+}
+function garden(k){
+phase=k;g=bg.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,600)
+let seed=8,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+let sky=['#338f91','#aa5378','#bc6940'][k],leaf=['#43877e','#6a6686','#89714f'][k]
+glow(300,276,290,sky+'60')
+circle(300,285,239,null,'#f8c6808a');circle(300,285,229,null,'#f8c68055')
+g.save();g.beginPath();g.arc(300,285,220,0,7);g.clip()
+g.fillStyle=grad(0,55,0,485,'#0c1931',sky,'#faae70','#381c38');g.fillRect(0,0,600,600)
+glow(300,245,205,'#ffce8380');circle(300,243,135,grad(0,109,0,370,'#ffedb5','#ffb678','#d56e5b'));circle(300,243,144,null,'#ffefbc9a')
+for(let i=0;i<4400;i++){let x=rand()*600,y=rand()*550;circle(x,y,rand()*.85,'#ffecd324')}
+for(let i=0;i<28;i++){let x=rand()*520,y=140+rand()*205;path('M'+x+' '+y+'q80 -9 152 0q-76 5 -152 0','#fff2ce22')}
+for(let j=0;j<5;j++){let d='M0 540';for(let x=0;x<=610;x+=10)d+=' L'+x+' '+(292+j*37+Math.sin(x/50+j)*16-Math.abs(x-300)*.28-rand()*6);path(d+' L610 560Z',[sky+'aa','#34304b99','#152b3ddd','#102638','#081724'][j])}
+g.restore()
+for(let i=0;i<62;i++){let x=60+rand()*480,y=30+rand()*340;if(Math.hypot(x-300,y-243)>135)star(x,y,rand()*6+1,'#ffe7ad')}
+for(let side of [-1,1]){
+g.save();g.translate(300,0);g.scale(side,1)
+for(let n=0;n<13;n++){
+let x=80+rand()*120,y=460+rand()*60,X=150+rand()*122,Y=135+rand()*285
+g.save();g.translate(x,y);g.rotate(Math.atan2(X-x,y-Y));let h=Math.hypot(X-x,y-Y)
+path('M0 0 Q-18 '+(-h*.5)+' 0 '+(-h),null,'#bcaa74',1.4)
+for(let j=0;j<9;j++){
+let a=j/9;g.save();g.translate(-8*Math.sin(a*3.14),-h*a);g.rotate((j%2?1:-1)*(.45+rand()*.8));let r=(1-a*.52)*(45+rand()*50);g.scale(r,r)
+path('M0 0 Q-.34 -.37 .07 -1 Q.29 -.33 0 0',grad(0,0,.2,-1,'#081929',n%3?leaf:'#1a4650'),'#cece872a',.009)
+path('M0 0 Q-.06 -.37 .07 -1',null,'#e5d49462',.009);g.restore()}
+g.restore()
+}
+g.restore()
+}
+for(let p of [[140,271,32,-.3,1],[119,383,53,.1],[195,434,37,.2,1],[85,446,22,0,1],[182,488,56,.3],[457,292,51,.4],[509,372,26,.3,1],[436,445,64,.5],[384,496,29,0,1],[497,452,18,.4]])flower(...p)
+for(let j=0;j<56;j++){let x=300+(rand()-.5)*460,y=460+rand()*69;if(Math.abs(x-300)>100)circle(x,y,rand()*2.3,'#ffbf70')}
+star(300,46,22,'#ffe8a1');star(273,46,5,'#ffe8a1');star(327,46,5,'#ffe8a1')
+}
+const flask='M269 307 L331 307 Q331 325 353 330 L393 366 L393 467 L363 502 L237 502 L207 467 L207 366 L247 330 Q269 325 269 307Z'
+function bottle(){
+glow(300,422,145,'#061024cc')
+path(flask,grad(205,0,395,0,'#8bc8c6','#203d50','#122639','#325367','#132437','#688c94'),'#ffe4aa',2)
+g.save();g.clip(new Path2D(flask));let y=498-level*1.64
+if(level>.001)path('M217 '+y+'q40 -5 83 0t83 0 V496H217Z',grad(215,y,285,500,'#ffdc74','#e9842e','#9c322b'),'#ffea9e',2)
+for(let s of [-1,1]){g.save();g.translate(300,0);g.scale(s,1)
+path('M0 310 L53 330 L93 366 L70 376 L39 345Z','#fff7d34a','#fff4bfa0')
+path('M93 366 L93 467 L70 455 L70 376Z','#0b122a66','#ffedbc99')
+path('M93 467 L63 502 L38 481 L70 455Z','#f7e3ad4d','#ffedbc99')
+path('M78 374V451 M45 344L66 364',null,'#fffee1ae',2);g.restore()}
+path('M237 502L262 481H338L363 502Z','#ffdc8d44','#ffdda3')
+g.restore()
+path('M269 283H331V315H269Z',grad(268,0,332,0,'#75401e','#ffe897','#ae6429','#ffe8a9','#814521'),'#f6c889')
+path('M258 265L275 248H325L342 265L329 289H271Z','#172039','#ffe0a2',2)
+path('M258 265H342L300 289Z','#57767c','#ffdb98')
+path('M275 248L300 289L325 248L300 265Z','#ffe5a979','#ffdd97')
+circle(300,412,46,'#10192b','#ffd189');circle(300,412,41,null,'#c79051');g.fillStyle='#ffda95';g.font='italic 52px Georgia';g.textAlign='center';g.fillText('S',299,429);star(300,371,8,'#ffdc98');star(300,453,8,'#ffdc98')
+}
+function descend(n){if(target!==n){from=n?depth:0;stamp=performance.now();target=n}}
+function paint(now){
+if(document.hidden)return
+let k=target<2?0:target<5?1:2;if(phase!==k)garden(k)
+let t=reduce.matches?0:now*.001,u=reduce.matches?1:Math.min(1,Math.max(0,(now-stamp)/1020))
+depth=from+(target-from)*u*u*(3-2*u)
+level=reduce.matches?score/7:level+(score/7-level)*.065
+g=ctx;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,600);g.drawImage(bg,0,0,600,600)
+bottle()
+let z=document.body.dataset.view==='home'?.98:.15+.85*depth/7
+function point(a,b){return [300+Math.sin(Math.PI*a)*(52*Math.sin(8*a+t*.85)+b*15*Math.cos(a*7-t)),64+184*a]}
+for(let n=-1;n<21;n++){
+let d='';for(let j=0;j<=60;j++)d+=(j?' L':'M')+point(j*z/60,n<0?0:n/10-1).join(' ')
+path(d,null,n<0?'#91413155':n%5?'#fff9db70':'#fffaf5',n<0?6:n%5?1:1.9)}
+let [x,y]=point(z,0);glow(x,y,32,'#ff8c25bb');star(x,y,17,'#fff');circle(x,y,4,'#fff')
+for(let n=0;n<24;n++){let a=(n*2.4+t*.14)%6.28;star(300+Math.sin(a)*(186+n%4*20),292+Math.cos(a)*216,3+2*Math.sin(t+n),'#ffe3a4')}
+}
+$('guide').addEventListener('close',()=>{if(active)main.querySelector('input').focus();else if(document.body.dataset.view==='reveal')focusNext()});function frame(now){paint(now);if(!reduce.matches)requestAnimationFrame(frame)}
+reduce.onchange=()=>frame(performance.now())
+
+document.querySelector('footer').innerHTML=tiers.map((name,j)=>'<span style="--c:'+['#a0bacc','#85e1cc','#aaadff','#fa96b6','#ffd08a'][j]+'">'+name+'<b>'+pts[j]+'</b></span>').join('')+'<p class=sub>Illustrative rarity · <span id=delivery></span></p>'
+home();frame(performance.now());tick();setInterval(tick,1000)
+document.addEventListener('visibilitychange',tick)
+window.addEventListener('pageshow',tick)
+window.addEventListener('online',()=>{retryAt=0;refresh()})
+</script></html>
