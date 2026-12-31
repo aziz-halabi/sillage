@@ -1,1 +1,56 @@
-{"date":"2026-12-30","extras":[{"tag":"Scandinavian scents","prompt":"Name a Byredo perfume.","brands":["byredo"],"names":"Bal d’Afrique|bda;Mojave Ghost|mg;Blanche;Gypsy Water|g water;Rose of No Man’s Land|ronml;Bibliothèque;Black Saffron;Blanche Absolu de Parfum|blanche absolu","sources":["https://www.byredo.com/us_en/p/holiday-les-miniatures","https://www.byredo.com/us_en/c/icons-klevu"]},{"tag":"By the numbers","prompt":"Name a Le Labo Classic Collection fragrance, including its number.","brands":["lelabo"],"names":"Santal 33;Another 13;Thé Noir 29;Rose 31;Bergamote 22;Thé Matcha 26;Jasmin 17;Ambrette 9;Baie 19;Labdanum 18;Lys 41;Neroli 36;Patchouli 24;Tonka 25;Vetiver 46;Ylang 49;Fleur d’Oranger 27;Lavande 31;Eucalyptus 20","sources":["https://www.lelabofragrances.com/classic-collection.html"]},{"tag":"Heritage","prompt":"Name a Creed fragrance.","brands":["creed"],"names":"Aventus;Green Irish Tweed|git;Silver Mountain Water|smw;Aventus for Her;Aventus Cologne;Royal Oud;Viking;Millésime Impérial|mi;Virgin Island Water|viw;Love in White;Delphinus;Centaurus;Queen of Silk;Carmina;Himalaya;Original Vetiver;Original Santal;Royal Princess Oud;Wind Flowers;Absolu Aventus","sources":["https://creedboutique.com/pages/all-fragrances"]}]}
+{
+  "date": "2026-12-30",
+  "extras": [
+    {
+      "tag": "YSL",
+      "prompt": "Name an Yves Saint Laurent (YSL) fragrance.",
+      "brands": [
+        "yvessaintlaurent",
+        "saintlaurent",
+        "ysl"
+      ],
+      "names": "Libre;Black Opium|bo;Y;MYSLF|myself;Mon Paris;L’Homme;La Nuit de L’Homme|la nuit|lndl;Opium;Libre Intense;Black Opium Le Parfum;Libre Le Parfum;Black Opium Glitter;Mon Paris Intensément;Y Intense|y eau de parfum intense;Tuxedo;Babycat",
+      "sources": [
+        "https://www.yslbeautyus.com/fragrance-collection/black-opium-collection.html?geo=false",
+        "https://www.yslbeautyus.com/fragrance/mens-fragrances/",
+        "https://www.yslbeautyus.com/fragrance/mens-fragrances/?gclsrc=3p.ds",
+        "https://www.yslbeautyus.com/libre-collection.html?geo=false",
+        "https://www.yslbeautyus.com/fragrance/womens-fragrances/libre/libre-eau-de-parfum-intense/3614274479720.html",
+        "https://www.yslbeautyus.com/fragrance/womens-fragrances/mon-paris/mon-paris-eau-de-parfum-intensement/361YSL.html?geo=false",
+        "https://www.yslbeautyus.com/fragrance/womens-fragrances/opium/opium-eau-de-parfum-spray/231YSL.html",
+        "https://www.yslbeautyus.com/fragrance/mens-fragrances/y/y-eau-de-parfum-intense/3614273898478.html",
+        "https://www.yslbeautyus.com/fragrance/le-vestiaire-des-parfums/gift-sets/collection-essential-minitature-set---le-vestiaire-des-parfums/3614274557855.html?geo=false"
+      ]
+    },
+    {
+      "tag": "Praline",
+      "prompt": "Name a nut note in perfume (other than coconut).",
+      "brands": [],
+      "names": "Almond|bitter almond;Pistachio;Hazelnut;Peanut;Walnut;Cashew|cashew nut;Chestnut;Pecan;Macadamia|macadamia nut",
+      "sources": [
+        "https://www.parfumo.com/Fragrance_Notes/Nuts",
+        "https://www.parfumo.com/Fragrance_Notes",
+        "https://perfumesociety.org/discover-perfume/an-introduction/ingredients/"
+      ]
+    },
+    {
+      "tag": "Versace",
+      "prompt": "Name a Versace fragrance.",
+      "brands": [
+        "versace"
+      ],
+      "names": "Eros|eros pour homme;Bright Crystal;Dylan Blue|dylan blue pour homme|db;Crystal Noir;Eros Flame;Yellow Diamond;Pour Homme;Eau Fraîche|man eau fraiche;Dylan Purple|dylan purple pour femme;Eros Energy;Dylan Blue Pour Femme;Eros Pour Femme;Dylan Blush Pink",
+      "sources": [
+        "https://www.versace.com/sa/en/women/accessories/fragrances-body-care/crystal-collection-for-her/",
+        "https://www.versace.com/sa/en/women/accessories/fragrances-body-care/",
+        "https://www.versace.com/sa/en/women/accessories/fragrances-body-care/dylan-purple/dylan-purple-edp-30-ml/R702228-R030MLS_RTU_TU_RNUL__.html",
+        "https://www.versace.com/sa/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml/R740010-R100MLS_RNUL.html",
+        "https://www.versace.com/sa/en/men/accessories/fragrances-body-care/eros-flame/eros-flame-edp-100-ml/R741010-R100MLS_RNUL.html",
+        "https://www.versace.com/sa/en/men/accessories/fragrances-body-care/eros-energy/eros-energy-edp-100-ml/R742010-R100MLS_RNUL.html",
+        "https://www.versace.com/sa/en/men/accessories/fragrances-body-care/dylan-blue-pour-homme/dylan-blue-pour-homme-edt-50-ml/R721008-R050MLS_RNUL.html",
+        "https://www.versace.com/sa/en/women/accessories/fragrances-body-care/dylan-blue-pour-femme/dylan-blue-pour-femme-edp-100-ml/R702032-R100MLS_RTU_TU_RNUL__.html",
+        "https://www.versace.com/pr/en/men/accessories/fragrances-body-care/"
+      ]
+    }
+  ]
+}

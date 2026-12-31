@@ -1,1 +1,49 @@
-{"date":"2026-12-31","extras":[{"tag":"Equestrian house","prompt":"Name a fragrance in the Parfums de Marly men’s collection.","brands":["parfumsdemarly","pdm"],"names":"Layton;Althaïr;Herod;Percival;Pegasus;Greenley;Haltane;Sedley;Oajan;Carlisle;Layton Exclusif|Layton Exclusive;Galloway;Kalan;Pegasus Exclusif|Pegasus Exclusive;Godolphin;Perseus;Darley;Habdan;Castley;Althaïr Exclusif|Althair Exclusive;Crécy;Valero;Eragon;Carios","sources":["https://ksa.parfums-de-marly.com/collections/men"]},{"tag":"Scent memories","prompt":"Name a Maison Margiela REPLICA eau de toilette.","brands":["maisonmargielareplica","maisonmargiela","replica","margielareplica","margiela"],"names":"By the Fireplace;Jazz Club;Lazy Sunday Morning;Beach Walk;Coffee Break;Bubble Bath;Sailing Day;Afternoon Delight;Never Ending Summer","sources":["https://www.maisonmargiela-fragrances.us/fragrances/replica-fragrance-sampler-set/3614274778137.html","https://www.maisonmargiela-fragrances.us/replica-memory-box/3614273668811.html"]},{"tag":"Omani perfumery","prompt":"Name an Amouage fragrance whose title ends in “Man”.","brands":["amouage","houseofamouage"],"names":"Reflection Man;Interlude Man;Jubilation XXV Man|Jubilation 25 Man;Interlude Black Iris Man;Epic Man;Honour Man|Honor Man;Lyric Man;Gold Man;Journey Man","sources":["https://amouage.com/en-ksa/collections/the-main-collection","https://amouage.com/en-ksa/products/honour-man"]}]}
+{
+  "date": "2026-12-31",
+  "extras": [
+    {
+      "tag": "Spice rack",
+      "prompt": "Name a kitchen spice used in perfume (other than vanilla).",
+      "brands": [],
+      "names": "Cinnamon;Pepper|black pepper|peppercorn;Ginger;Cardamom|cardamon;Saffron;Clove|cloves;Nutmeg;Chili|chilli|chili pepper;Pink Pepper|pink peppercorn;Cumin;Star Anise;Coriander|cilantro;Anise|aniseed;Turmeric;Allspice;White Pepper;Fennel;Caraway;Sichuan Pepper|szechuan pepper;Paprika",
+      "sources": [
+        "https://www.parfumo.com/Fragrance_Notes/Spices",
+        "https://www.parfumo.com/Fragrance_Notes",
+        "https://perfumesociety.org/discover-perfume/an-introduction/ingredients/"
+      ]
+    },
+    {
+      "tag": "Café",
+      "prompt": "Name a drink used as a perfume note.",
+      "brands": [],
+      "names": "Coffee|espresso|black coffee;Tea;Milk;Green Tea;Rum;Cola|coke;Champagne;Whisky|whiskey;Wine|red wine;Black Tea;Cappuccino;Cognac;Lemonade;Gin;Latte;Chai|chai tea;Matcha;Vodka;White Tea;Hot Chocolate;Boba Tea|bubble tea;Beer;Apple Juice;Coconut Water",
+      "sources": [
+        "https://www.parfumo.com/Fragrance_Notes/Beverages",
+        "https://www.parfumo.com/Fragrance_Notes",
+        "https://perfumesociety.org/discover-perfume/an-introduction/ingredients/"
+      ]
+    },
+    {
+      "tag": "Giorgio Armani",
+      "prompt": "Name an Armani fragrance (including Emporio Armani).",
+      "brands": [
+        "giorgioarmani",
+        "emporioarmani",
+        "armani"
+      ],
+      "names": "Acqua di Giò|adg|aqua di gio;Stronger With You|swy;Sì;My Way;Armani Code|code;Acqua di Gioia|aqua di gioia;Sì Passione;Stronger With You Intensely|swy intensely|swyi;Acqua di Giò Profondo|adg profondo|profondo;Stronger With You Absolutely|swy absolutely|swya;Sì Passione Red Musk;Sì Intense;My Way Sunny Vanilla;Stronger With You Amber",
+      "sources": [
+        "https://www.armanibeauty.co.uk/perfume/refillable-fragrances/",
+        "https://www.armanibeauty.co.uk/stronger-with-you-collection.html",
+        "https://www.armanibeauty.co.uk/perfume/mens-perfumes/stronger-with-you/emporio-armani-stronger-with-you-intensely/ww-00180-arm.html?dwvar_ww-00180-arm_size=150ml",
+        "https://www.armanibeauty.co.uk/perfume/mens-perfumes/stronger-with-you/emporio-armani-stronger-with-you-absolutely-parfum/ww-00424-arm.html?geo=false",
+        "https://www.armanibeauty.co.uk/perfume/fragrance-festival/acqua-di-gio-profondo/ww-00848-arm.html?geo=false",
+        "https://www.armanibeauty.co.uk/si-duo.html",
+        "https://www.armanibeauty.co.uk/perfume/womens-perfumes/si/si-eau-de-parfum-intense-refillable/ww-00745-arm.html?dwvar_ww-00745-arm_size=30ml",
+        "https://www.armanibeauty.co.uk/perfume/womens-perfumes/my-way/my-way-eau-de-parfum-sunny-vanilla/ww-01022-arm.html?dwvar_ww-01022-arm_size=30ml",
+        "https://www.armanibeauty.co.uk/perfume/mens-perfumes/armani-code-men/armani-code-eau-de-toilette/3614273837828.html",
+        "https://www.armanibeauty.co.uk/perfume/womens-perfumes/si/si-passione-eau-de-parfum---refillable/ww-00895-arm.html"
+      ]
+    }
+  ]
+}
